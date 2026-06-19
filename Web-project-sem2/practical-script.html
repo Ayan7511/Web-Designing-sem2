@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sum of N Numbers</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        input { padding: 8px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <h3>Calculate Sum from 1 to N</h3>
+    <input type="number" id="numInput" placeholder="Enter a number">
+    <div id="result">The sum will appear here.</div>
+
+<script>
+    const input = document.getElementById('numInput');
+    const result = document.getElementById('result');
+
+    input.addEventListener('input', () => {
+        let n = parseInt(input.value);
+        let sum = 0;
+
+        if (!n || n < 1) {
+            result.innerText = "Please enter a valid number.";
+            return;
+        }
+
+        for (let i = 1; i <= n; i++) {
+            sum += i;
+        }
+
+        result.innerText = `The sum is: ${sum}`;
+    });
+</script>
+
+</body>
+</html>
